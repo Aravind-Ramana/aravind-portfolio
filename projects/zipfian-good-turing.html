@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Aravind Ramana">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%230b6e4f%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22>AR</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))</script>
+<title>Zipfian Good-Turing Estimator · Aravind Ramana</title>
+<meta name="description" content="Zipfian Good-Turing (ZGT): probability estimation for heavy-tailed distributions.">
+</head>
+<body data-root="../" data-page="projects">
+<main class="container">
+<article class="article">
+  <a class="back" href="../projects.html">← all projects</a>
+  <p class="eyebrow" style="margin:22px 0 0">Information Theory · Statistical Estimation</p>
+  <h1>Zipfian Good-Turing Estimator</h1>
+  <p class="meta"><strong>Aravind Ramana V</strong>, <a href="https://www.ee.iitm.ac.in/andrew/">Andrew Thangaraj</a> · Indian Institute of Technology Madras · Research manuscript</p>
+
+  <div class="links-row">
+    <a class="pill primary" href="../assets/papers/zipfian-good-turing-estimator.pdf" target="_blank" rel="noopener">↓ Paper PDF</a>
+    <a class="pill" href="../publications.html">Publications</a>
+  </div>
+
+  <div class="callout">
+    <p><strong>TL;DR.</strong> Good-Turing gets the total mass of each frequency class right but spreads it uniformly. ZGT models each class as a <strong>Zipfian head plus a uniform tail</strong> and recovers the ordered probabilities inside the class, giving a <strong>10–50× reduction in per-type MSE</strong> while preserving the Good-Turing mass.</p>
+  </div>
+
+  <h2>Abstract</h2>
+  <p>Good-Turing smoothing is minimax optimal for estimating the total probability mass of each frequency class, but its standard uniform within-class allocation is inaccurate for heavy-tailed distributions. We propose the <strong>Zipfian Good-Turing (ZGT)</strong> estimator, which models each frequency class as a Zipfian head plus a uniform tail. To characterise this structure we introduce a <strong>population Zipf statistic Z(s)</strong>, which vanishes if and only if the ordered class probabilities follow a Zipf law with exponent s.</p>
+  <p>Using prevalence statistics and vocabulary size, ZGT estimates the ordered probability vector within a frequency class. We evaluate the method on real corpora (<em>A Tale of Two Cities</em> and WikiText-2) and on synthetic distributions, and observe substantial improvements in within-class probability estimation over the uniform Good-Turing baseline.</p>
+
+  <h2>Motivation</h2>
+  <p>Natural language is heavy-tailed: a small number of words account for a large fraction of the probability mass. Classical Good-Turing estimates the aggregate mass of each frequency class well, but redistributing it uniformly ignores the heterogeneity among the individual probabilities. ZGT explicitly models the <em>ordered</em> probability structure within each class.</p>
+
+  <h2>Key contributions</h2>
+  <h3>Population Zipf statistic</h3>
+  <p>A deterministic, non-negative functional Z(s) that is zero <strong>if and only if</strong> the ordered head probabilities follow a Zipf distribution with exponent s.</p>
+  <h3>Zipfian head + uniform tail model</h3>
+  <p>Each frequency class is modelled as a structured power-law head followed by a uniform residual tail.</p>
+  <h3>Adaptive estimation</h3>
+  <p>ZGT estimates the Zipf exponent, selects an adaptive head size with a moment-based quadratic discriminant, and recovers ordered probabilities <strong>while preserving the total Good-Turing mass</strong>.</p>
+  <h3>Theory</h3>
+  <p>A non-asymptotic bound on the aggregate head-moment discrepancy, with leading rate <strong>O(n<sup>−2</sup>)</strong> under the stated assumptions (including oracle tail correction).</p>
+  <h3>Empirical evaluation</h3>
+  <p>Comparisons against Simple Good-Turing and Kneser-Ney unigram smoothing on natural-language corpora and synthetic distributions.</p>
+
+  <h2>Results</h2>
+  <ul>
+    <li><strong>10–50× reduction</strong> in per-type mean squared error relative to uniform Good-Turing.</li>
+    <li><strong>Over an order of magnitude</strong> improvement in KL divergence in the reported settings.</li>
+    <li>Better estimates for the <strong>unseen</strong> and <strong>singleton</strong> classes.</li>
+    <li>Aggregate Good-Turing probability mass is preserved exactly.</li>
+  </ul>
+  <p style="color:var(--muted);font-size:0.92rem">Evaluation is on ordered probabilities within a class. The method does not try to predict the identities of individual unseen words.</p>
+
+  <h2>Datasets</h2>
+  <table class="data">
+    <thead><tr><th>Dataset</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><em>A Tale of Two Cities</em></td><td>~135,000 word tokens, ~10,000 unique types</td></tr>
+      <tr><td>WikiText-2</td><td>~2.6M tokens, ~65,000 distinct types</td></tr>
+      <tr><td>Synthetic Zipf</td><td>Vocabulary size 5,000, exponent s = 1</td></tr>
+      <tr><td>Synthetic Uniform</td><td>Vocabulary size 5,000</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Figures</h2>
+  <div class="figures">
+    <figure class="wide">
+      <img src="../assets/img/zgt/figure1.png" alt="Population Zipf statistic and synthetic experiments" data-fallback="Upload assets/img/zgt/figure1.png (paper p. 4)">
+      <figcaption><b>Figure 1.</b> Population Zipf statistic and synthetic experiments.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/zgt/figure2.png" alt="Unseen-class estimation on WikiText-2" data-fallback="Upload assets/img/zgt/figure2.png (paper p. 8)">
+      <figcaption><b>Figure 2.</b> Unseen-class estimation on WikiText-2.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/zgt/figure3.png" alt="Unseen-class estimation on A Tale of Two Cities" data-fallback="Upload assets/img/zgt/figure3.png (paper p. 9)">
+      <figcaption><b>Figure 3.</b> Unseen-class estimation on <em>A Tale of Two Cities</em>.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/zgt/figure4.png" alt="Singleton-class estimation on WikiText-2" data-fallback="Upload assets/img/zgt/figure4.png (paper p. 10)">
+      <figcaption><b>Figure 4.</b> Singleton-class estimation on WikiText-2.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/zgt/figure5.png" alt="Singleton-class estimation on A Tale of Two Cities" data-fallback="Upload assets/img/zgt/figure5.png (paper p. 10)">
+      <figcaption><b>Figure 5.</b> Singleton-class estimation on <em>A Tale of Two Cities</em>.</figcaption>
+    </figure>
+    <figure class="wide">
+      <img src="../assets/img/zgt/figure6.png" alt="Synthetic distribution experiments" data-fallback="Upload assets/img/zgt/figure6.png (paper p. 11)">
+      <figcaption><b>Figure 6.</b> Synthetic distribution experiments.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Future directions</h2>
+  <ul>
+    <li>Robust exponent estimation under sparse observations.</li>
+    <li>Consistency analysis of the plug-in estimator.</li>
+    <li>Extension to settings where the vocabulary size is unknown.</li>
+    <li>Joint estimation of vocabulary size and the probability distribution.</li>
+  </ul>
+
+  <p style="margin-top:36px;color:var(--muted);font-size:0.9rem"><strong>Keywords:</strong> Good-Turing smoothing, Zipf’s law, language modelling, probability estimation, missing mass, heavy-tailed distributions.</p>
+</article>
+</main>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

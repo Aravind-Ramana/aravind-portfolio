@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Aravind Ramana">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%230b6e4f%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22>AR</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))</script>
+<title>DER Allocation via Reinforcement Learning · Aravind Ramana</title>
+</head>
+<body data-root="../" data-page="projects">
+<main class="container">
+<article class="article">
+  <a class="back" href="../projects.html">← all projects</a>
+  <p class="eyebrow" style="margin:22px 0 0">Reinforcement Learning · Optimal Control · IEEE PES GM 2026</p>
+  <h1>DER Allocation without Load Prediction via Reinforcement Learning</h1>
+  <p class="meta">Abed AlRahman Al Makdah, <strong>Aravind Ramana</strong>, Shaofeng Zou, Oliver Kosut, <a href="https://lsankar.engineering.asu.edu/">Lalitha Sankar</a> · Arizona State University</p>
+
+  <div class="links-row">
+    <a class="pill" href="https://scholar.google.com/citations?user=kwrSVPEAAAAJ&hl=en">Google Scholar</a>
+    <a class="pill" href="https://github.com/Aravind-Ramana/Suri-Dashboard">Dashboard (CAISO data)</a>
+    <!-- Add the IEEE Xplore link here once available -->
+  </div>
+
+  <div class="callout">
+    <p>Research internship with <strong>Prof. Lalitha Sankar</strong> at Arizona State University (Summer Research Initiative, May – Jul 2025).</p>
+  </div>
+
+  <h2>Overview</h2>
+  <p>Allocating distributed energy resources (DERs) usually relies on an explicit model that predicts load. This work studies <strong>reinforcement-learning-based allocation that needs no explicit load prediction</strong>, learning control policies directly from data.</p>
+
+  <h2>What I worked on</h2>
+  <ul>
+    <li>Derived <strong>closed-form optimal policies</strong> by integrating Linear Quadratic Regulators (LQR) with feature-based <strong>linear Markov decision processes</strong>.</li>
+    <li>Proposed a <strong>sample-efficient</strong> RL algorithm based on <strong>least-squares value iteration</strong>.</li>
+    <li>Explored <strong>formal stability guarantees</strong> for the resulting framework.</li>
+  </ul>
+
+  <h2>Keywords</h2>
+  <div class="chips">
+    <span class="chip">Reinforcement Learning</span><span class="chip">LQR</span><span class="chip">Linear MDPs</span><span class="chip">Least-Squares Value Iteration</span><span class="chip">Optimal Control</span><span class="chip">Power Systems</span>
+  </div>
+</article>
+</main>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

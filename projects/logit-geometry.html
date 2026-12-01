@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Aravind Ramana">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%230b6e4f%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22>AR</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))</script>
+<title>The Geometry of Language Model Logits · Aravind Ramana</title>
+</head>
+<body data-root="../" data-page="projects">
+<main class="container">
+<article class="article">
+  <a class="back" href="../projects.html">← all projects</a>
+  <p class="eyebrow" style="margin:22px 0 0">Language Models · NeurIPS 2026 Workshop (PriGM)</p>
+  <h1>The Geometry of Language Model Logits: Generic Structure and Learned Departures</h1>
+  <p class="meta">Swathi Shree Narashiman, <strong>Aravind Ramana Venkatramanan</strong>, Nambi Seshadri</p>
+
+  <div class="links-row">
+    <a class="pill primary" href="https://arxiv.org/abs/2610.18520">arXiv</a>
+    <a class="pill" href="https://arxiv.org/pdf/2610.18520">PDF</a>
+  </div>
+
+  <div class="callout">
+    <p><strong>TL;DR.</strong> The ordered head logits of trained language models follow a remarkably consistent <strong>log-linear law</strong>, z<sub>(r)</sub> ≈ μ − α log r. Generic order-statistic effects explain the shape but not the slope: trained models sit at <strong>α ≈ 1.4–1.7</strong>, compared with ≈ 0.2 at initialization, and α correlates with predictive performance.</p>
+  </div>
+
+  <h2>Abstract</h2>
+  <p>Autoregressive language models produce, at every prediction step, a vocabulary-sized logit vector whose structure determines the conditional next-token distribution. We empirically identify that the ordered vocabulary-head logits follow a remarkably consistent log-linear relation z<sub>(r)</sub> ≈ μ − α log r across prediction contexts, architectures, and scales, emerging progressively during pretraining. To our knowledge, this is the first systematic analysis of the logit geometry underlying the distributional assumptions used in prior decoding work such as Basu et al. (2021).</p>
+  <p>While controlled order-statistic baselines spanning bounded, light-tailed, and heavier-tailed distributions can largely explain the observed log-linear geometry, they do not explain the systematic shift in the slope α: trained language models exhibit α ≈ 1.4–1.7, sitting well above the initialization baseline (α ≈ 0.2). Moreover, α correlates with predictive performance, suggesting that it captures learned structure beyond generic extreme-value effects.</p>
+
+  <h2>Research areas</h2>
+  <div class="chips">
+    <span class="chip">Large Language Models</span><span class="chip">Logit-Space Geometry</span><span class="chip">Extreme-Value Statistics</span><span class="chip">Mathematical Foundations of ML</span>
+  </div>
+</article>
+</main>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
