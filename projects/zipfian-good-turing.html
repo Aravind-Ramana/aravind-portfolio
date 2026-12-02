@@ -30,6 +30,11 @@
     <p><strong>TL;DR.</strong> Good-Turing gets the total mass of each frequency class right but spreads it uniformly. ZGT models each class as a <strong>Zipfian head plus a uniform tail</strong> and recovers the ordered probabilities inside the class, giving a <strong>10–50× reduction in per-type MSE</strong> while preserving the Good-Turing mass.</p>
   </div>
 
+  <figure style="margin:8px 0 0">
+    <img src="../assets/img/zgt/schematic.svg" alt="Zipfian head plus uniform tail within a frequency class">
+    <figcaption><b>Idea.</b> Good-Turing assigns each symbol in a frequency class the same probability (dashed line). ZGT keeps the class’s total mass but splits it into a Zipfian head and a uniform tail. Schematic.</figcaption>
+  </figure>
+
   <h2>Abstract</h2>
   <p>Good-Turing smoothing is minimax optimal for estimating the total probability mass of each frequency class, but its standard uniform within-class allocation is inaccurate for heavy-tailed distributions. We propose the <strong>Zipfian Good-Turing (ZGT)</strong> estimator, which models each frequency class as a Zipfian head plus a uniform tail. To characterise this structure we introduce a <strong>population Zipf statistic Z(s)</strong>, which vanishes if and only if the ordered class probabilities follow a Zipf law with exponent s.</p>
   <p>Using prevalence statistics and vocabulary size, ZGT estimates the ordered probability vector within a frequency class. We evaluate the method on real corpora (<em>A Tale of Two Cities</em> and WikiText-2) and on synthetic distributions, and observe substantial improvements in within-class probability estimation over the uniform Good-Turing baseline.</p>
