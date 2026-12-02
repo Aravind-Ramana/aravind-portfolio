@@ -15,20 +15,31 @@
 <body data-root="./" data-page="projects">
 <main class="container">
   <h1 class="page-title">projects</h1>
-  <p class="page-lead">Research and engineering projects spanning statistical estimation, language models, reinforcement learning, optimization and trading.</p>
+  <p class="page-lead">Research and engineering projects spanning language-model reliability, statistical estimation, language models, reinforcement learning, optimization and trading.</p>
 
   <div class="cards">
-    <a class="card" href="projects/zipfian-good-turing.html">
+    <div class="card">
+      <span class="eyebrow">Bachelor’s Thesis · IIT Madras · Ongoing</span>
+      <h3>Hallucination Detection &amp; Mitigation</h3>
+      <p>Detecting and mitigating hallucinations in large language models, under the supervision of <a href="https://arvindrameshwar.github.io/">Prof. V. Arvind Rameshwar</a>.</p>
+    </div>
+    <a class="card has-thumb" href="projects/zipfian-good-turing.html">
+      <img class="card-thumb" src="assets/img/zgt/figure1.png" alt="Zipfian Good-Turing: population Zipf statistic" data-fallback=" " data-fallback-class="card-thumb-missing">
+      <div class="card-body">
       <span class="eyebrow">Information Theory · IIT Madras</span>
       <h3>Zipfian Good-Turing Estimator</h3>
       <p>A structured extension of Good-Turing smoothing that exploits Zipfian rank-frequency behaviour to estimate probabilities in heavy-tailed distributions. <strong>10–50×</strong> lower per-type MSE than uniform Good-Turing.</p>
       <span class="go">read more →</span>
+    </div>
     </a>
-    <a class="card" href="projects/logit-geometry.html">
+    <a class="card has-thumb" href="projects/logit-geometry.html">
+      <img class="card-thumb" src="assets/img/logits/spectrum.png" alt="Ordered logit spectrum with log-linear fit" data-fallback=" " data-fallback-class="card-thumb-missing">
+      <div class="card-body">
       <span class="eyebrow">Language Models · NeurIPS 2026 Workshop</span>
       <h3>The Geometry of Language Model Logits</h3>
       <p>Ordered vocabulary-head logits follow a consistent log-linear law across contexts, architectures and scales, with a learned slope that tracks predictive performance.</p>
       <span class="go">read more →</span>
+    </div>
     </a>
     <a class="card" href="projects/der-rl.html">
       <span class="eyebrow">Reinforcement Learning · ASU</span>
@@ -36,11 +47,15 @@
       <p>LQR combined with feature-based linear MDPs for closed-form optimal policies, plus sample-efficient least-squares value iteration. Published at <strong>IEEE PES GM 2026</strong>.</p>
       <span class="go">read more →</span>
     </a>
-    <a class="card" href="projects/agnirath.html">
+
+    <a class="card has-thumb" href="projects/agnirath.html">
+      <img class="card-thumb" src="assets/img/agnirath/velocity-profile.png" alt="Optimized velocity profile for WSC 2025" data-fallback=" " data-fallback-class="card-thumb-missing">
+      <div class="card-body">
       <span class="eyebrow">Optimization · Team Agnirath</span>
       <h3>Solar Car Race Strategy</h3>
       <p>Optimization and simulation frameworks for velocity and energy planning of IIT Madras’ solar electric vehicle at the <strong>World Solar Challenge 2025</strong>.</p>
       <span class="go">read more →</span>
+    </div>
     </a>
     <a class="card" href="projects/imc-prosperity.html">
       <span class="eyebrow">Algorithmic Trading · 2025</span>
@@ -48,6 +63,7 @@
       <p>Algorithmic and manual trading strategies in IMC’s global trading competition. Ranked <strong>26th globally</strong> and <strong>5th in India</strong> among 12,000+ traders.</p>
       <span class="go">read more →</span>
     </a>
+
   </div>
 </main>
 <script src="assets/js/site.js"></script>
