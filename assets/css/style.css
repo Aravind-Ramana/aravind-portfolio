@@ -80,11 +80,11 @@ img { max-width: 100%; display: block; }
 .brand {
   font-family: var(--serif);
   font-size: 1.25rem;
-  font-weight: 300;
+  font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.01em;
 }
-.brand span { color: var(--accent); font-weight: 500; }
+.brand span { color: var(--accent); font-weight: 700; }
 .brand:hover { text-decoration: none; }
 
 .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
@@ -171,7 +171,7 @@ h1 { font-weight: 300; }
   gap: 48px;
   align-items: start;
 }
-.hero h1 { font-size: 3rem; margin: 10px 0 6px; }
+.hero h1 { font-size: 3rem; font-weight: 700; margin: 10px 0 6px; }
 .hero .desc { font-size: 1.05rem; color: var(--muted); margin: 0 0 24px; }
 .hero .bio p { margin: 0 0 14px; }
 
