@@ -33,7 +33,7 @@ var PUBLICATIONS = [
     title: "DER Allocation without Load Prediction via Reinforcement Learning",
     authors: ["Abed AlRahman Al Makdah", "Aravind Ramana", "Shaofeng Zou", "Oliver Kosut", "Lalitha Sankar"],
     venue: "IEEE Power & Energy Society General Meeting (PESGM 2026)",
-    date: "2026",
+    date: "Jul 2026",
     abstract:
       "A reinforcement-learning approach to allocating distributed energy resources (DERs) that does not require an explicit load-prediction model. The work builds on closed-form optimal policies obtained by combining Linear Quadratic Regulators with feature-based linear Markov decision processes, together with a sample-efficient least-squares value iteration algorithm with stability guarantees.",
     links: {
