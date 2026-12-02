@@ -459,3 +459,5 @@ figcaption b { color: var(--ink); }
 
 .affil { text-align: center; font-size: 0.95rem; }
 .profile-photo img { object-position: center; }
+
+@media (min-width: 761px) { .profile-card { margin-top: 56px; } }
