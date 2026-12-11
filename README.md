@@ -2,14 +2,14 @@
 
 Static site (plain HTML/CSS/JS, no build step) for GitHub Pages.
 
-## Files to upload
+## Paper and site assets
 
 | Path | What |
 |---|---|
-| `assets/img/profile.jpg` | Profile photo (portrait, roughly 230×270 or larger, same ratio). Initials "AR" show until it exists. |
-| `assets/Aravind_Ramana_CV.pdf` | CV. Linked from the nav, home page and footer. |
-| `assets/papers/zipfian-good-turing-estimator.pdf` | ZGT manuscript |
-| `assets/img/zgt/figure1.png` … `figure6.png` | ZGT paper figures (p. 4, 8, 9, 10, 10, 11). A labelled placeholder shows until each one exists. |
+| `assets/papers/zipfian-good-turing-estimator.pdf` | ZGT manuscript, linked from its publication and project page. |
+| `assets/papers/logit-geometry.pdf` | Logit Geometry paper, linked from its publication and project page. |
+| `assets/Aravind_Ramana_CV.pdf` | CV; linked on the site, but the file still needs to be added. |
+| `assets/img/zgt/figure1.png` … `figure6.png` | ZGT paper figures (pp. 4, 8, 9, 10, 10, 11); labelled placeholders show until added. |
 
 ## Where to edit
 
@@ -21,15 +21,8 @@ Static site (plain HTML/CSS/JS, no build step) for GitHub Pages.
 
 ## Deploy on GitHub Pages
 
-```bash
-cd aravind-portfolio
-git init -b main && git add . && git commit -m "Personal website"
-gh repo create Aravind-Ramana/portfolio --public --source=. --push
-gh api -X POST repos/Aravind-Ramana/portfolio/pages -f "source[branch]=main" -f "source[path]=/"
-```
-
-The site will be at `https://aravind-ramana.github.io/portfolio/`. To serve it at
-`https://aravind-ramana.github.io/` instead, name the repository `Aravind-Ramana.github.io`.
-All links are relative, so either option works.
+The live site is at <https://aravind-ramana.github.io/> and is served from the
+`Aravind-Ramana/Aravind-Ramana.github.io` repository. This project has no build
+step; publish updated site files to that repository's `main` branch.
 
 Local preview: `python3 -m http.server 8000`, then open http://localhost:8000.

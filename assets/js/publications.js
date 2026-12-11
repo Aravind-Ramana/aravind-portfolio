@@ -17,7 +17,7 @@ var PUBLICATIONS = [
       "Autoregressive language models produce, at every prediction step, a vocabulary-sized logit vector whose structure determines the conditional next-token distribution. We empirically identify that the ordered vocabulary-head logits follow a remarkably consistent log-linear relation z<sub>(r)</sub> ≈ μ − α log r across prediction contexts, architectures, and scales, emerging progressively during pretraining. To our knowledge, this is the first systematic analysis of the logit geometry underlying the distributional assumptions used in prior decoding work such as Basu et al. (2021). While controlled order-statistic baselines spanning bounded, light-tailed, and heavier-tailed distributions can largely explain the observed log-linear geometry, they do not explain the systematic shift in the slope α: trained language models exhibit α ≈ 1.4–1.7, sitting well above the initialization baseline (α ≈ 0.2). Moreover, α correlates with predictive performance, suggesting that it captures learned structure beyond generic extreme-value effects.",
     links: {
       arxiv: "https://arxiv.org/abs/2610.18520",
-      pdf: "https://arxiv.org/pdf/2610.18520",
+      pdf: "assets/papers/logit-geometry.pdf",
       code: "",
       project: "projects/logit-geometry.html",
     },
